@@ -27,12 +27,19 @@
     padding: 10px;
     border: none;
     width: 100%;
+    border-radius: 20px 0 0 20px;
 }
 
 .header__searchIcon {
-    padding: 5px;
+    padding: 5px 10px;
     height: 22px;
-    background-color: #cd9042;
+    background-color: gold;
+    border-radius: 0 20px 20px 0;
+}
+
+.header__searchIcon:hover {
+    background-color: #ddb347;
+    cursor: pointer;
 }
 
 .header__optionLineOne {

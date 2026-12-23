@@ -19,8 +19,9 @@ function Checkout() {
                 Your shopping basket</h2>
 
             {basket.map(item => (
-                <CheckoutProduct 
-                    id={item.id}
+                <CheckoutProduct
+                    key={item.cartItemId} 
+                    id={item.cartItemId}
                     title={item.title}
                     image={item.image}
                     price={item.price}

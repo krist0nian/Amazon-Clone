@@ -37,10 +37,10 @@ function Login() {
             <h1>Sign In</h1>
 
             <form>
-                <h5>Email</h5>
+                <h3>Email</h3>
                 <input type="text" value={email} onChange={e => setEmail(e.target.value)} />
 
-                <h5>Password</h5>
+                <h3>Password</h3>
                 <input type="password" value={password} onChange={e => setPassword(e.target.value)} />
 
                 <button type="submit" onClick={signIn} className="login__signInButton">Sign In</button>

@@ -5,7 +5,7 @@ import { Link } from "react-router-dom"
 function Footer() {
   return (
     <div className="footer">
-        <Link to="/"><button id="backToTop" className="footer__back--Top"><div className="footer__back--text">Back to Top</div></button></Link>
+        <a href="#top"><button id="backToTop" className="footer__back--Top"><div className="footer__back--text">Back to Top</div></button></a>
         <div className="footer__vertical--column">
             <div className="footer__vertical--row">
                 <div className="footer__link--column">
