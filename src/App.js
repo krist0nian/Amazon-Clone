@@ -12,6 +12,7 @@ import { useStateValue } from "./StateProvider"
 import { loadStripe } from "@stripe/stripe-js"
 import { Elements } from "@stripe/react-stripe-js"
 import Orders from "./Orders"
+import ProductDetails from './ProductDetails';
 
 const promise = loadStripe("pk_test_51TnTW5FoOtHgM8peublsub8GFQSrKCKZvMIaorc4jF0eV1f8uGWBTdlzvWur8GoxZrxWBIIJcmuVGe7GX5twKQWB00RBZPivH4");
 
@@ -48,8 +49,9 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/product/:id" element={<ProductDetails />} />
         <Route path="/checkout" element={<Checkout />} />
-        <Route path="/orders"element={<Orders />} />
+        <Route path="/orders" element={<Orders />} />
         <Route path="/login" element={<Login />} />
         <Route path="/payment" element = {
           <Elements stripe={promise}>

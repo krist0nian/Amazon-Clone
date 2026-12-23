@@ -13,7 +13,7 @@ const logger = require("firebase-functions/logger");
 const functions = require("firebase-functions");
 const express = require("express");
 const cors = require("cors");
-const stripe = require("stripe")('sk_test_51TnTW5FoOtHgM8pea9DIjW70DQgObij9nqEeBzqWPTTZgHnv4YhjmIAh2XrnZC1CtoG4VcYlpVfFQJ70bz8KztOq00lovwuKDk')
+const stripe = require("stripe")("sk_test_51TnTW5FoOtHgM8pea9DIjW70DQgObij9nqEeBzqWPTTZgHnv4YhjmIAh2XrnZC1CtoG4VcYlpVfFQJ70bz8KztOq00lovwuKDk");
 
 // Set up API
 
@@ -28,20 +28,20 @@ app.use(express.json());
 app.get("/", (request, response) => response.status(200).send("Hello World"));
 
 app.post("/payments/create", async (request, response) => {
-    const total = request.query.total;
+  const total = request.query.total;
 
-    console.log("Payment Request Received Boom!!", total);
+  console.log("Payment Request Received Boom!!", total);
 
-    const paymentIntent = await stripe.paymentIntents.create({
-        amount: total, // subunits of the currency
-        currency: "usd",
-    });
+  const paymentIntent = await stripe.paymentIntents.create({
+    amount: total, // subunits of the currency
+    currency: "usd",
+  });
 
-    // OK - Created
-    response.status(201).send({
-        clientSecret: paymentIntent.client_secret,
-    })
-})
+  // OK - Created
+  response.status(201).send({
+    clientSecret: paymentIntent.client_secret,
+  });
+});
 
 // Listen Command
 exports.api = functions.https.onRequest(app);

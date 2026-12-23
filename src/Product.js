@@ -2,6 +2,7 @@ import React from 'react'
 import "./Product.css"
 import StarIcon from '@mui/icons-material/Star';
 import { useStateValue } from "./StateProvider";
+import { Link } from 'react-router-dom';
 
 function Product({ id, title, image, price, rating }) {
     const [{ basket }, dispatch] = useStateValue();
@@ -37,8 +38,9 @@ function Product({ id, title, image, price, rating }) {
                 ))}
             </div>
         </div>
-
-        <img src={image} alt="" />
+        <Link to={`/product/${id}`}>
+        <img src={image} alt={title} />
+        </Link>
         <button onClick={addToBasket}>Add to Basket</button>
     </div>
   )
